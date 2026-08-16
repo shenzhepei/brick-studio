@@ -1,0 +1,61 @@
+# Brick Studio
+
+<!-- repo-languages:start -->
+[English](README.md) | 简体中文
+<!-- repo-languages:end -->
+
+<!-- repo-badges:start -->
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![Three.js](https://img.shields.io/badge/Three.js-0.171-black?style=flat-square&logo=threedotjs)](https://threejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+[![Node](https://img.shields.io/badge/Node.js-24-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![pnpm](https://img.shields.io/badge/pnpm-10.33.2-F69220?style=flat-square&logo=pnpm&logoColor=white)](https://pnpm.io/)
+[![Codecov](https://img.shields.io/codecov/c/github/shenzhepei/brick-studio?style=flat-square)](https://codecov.io/gh/shenzhepei/brick-studio)
+[![许可证](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+[![赞助](https://img.shields.io/badge/Sponsor-shenzhepei-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/shenzhepei)
+<!-- repo-badges:end -->
+
+一个专注于浏览器体验的在线积木拼搭工具，支持网格吸附、堆叠、颜色编辑、旋转、撤销重做、本地保存和 JSON 导出。编辑器基于 React Three Fiber 与 Three.js，并完整适配桌面和移动端。
+
+[打开在线编辑器](https://shenzhepei.github.io/brick-studio/)
+
+![Brick Studio 编辑器在三维画布中展示彩色积木作品](docs/preview.png)
+
+## 功能
+
+- 基础、建筑、赛车三类共 18 个真实 LDraw 零件，包括窗户、门、轮胎、方向盘、底盘和座椅
+- 本地精选打包的 LDraw 几何模型，使用真实零件编号与准确的积木比例
+- 扩展至 22 × 22 的拼搭地面与 8 种颜色
+- 网格吸附放置与点击积木向上堆叠
+- 与真实零件形状一致的半透明放置预览，并支持可见的取消按钮和 Esc 快捷键
+- 凸点晶格占位与支撑检测：拒绝覆盖和无支撑悬空放置，同时允许有连接点的悬挑
+- 可通过属性面板或键盘删除选中积木；底部支撑被删除后，上方积木会落到下一个合法支撑面
+- 环绕、平移、缩放、透明选中状态、旋转和层级控制
+- 30 步撤销历史与重做
+- 浏览器本地保存/恢复和可移植 JSON 导出
+- 响应式桌面与移动端编辑器布局
+
+## 本地开发
+
+需要 Node.js 24 和 pnpm 10.33.2。
+
+```bash
+corepack enable
+pnpm install
+pnpm sync:ldraw
+pnpm dev
+```
+
+运行生产构建与测试：
+
+```bash
+pnpm build
+pnpm test:coverage
+```
+
+## 许可证
+
+MIT © shenzhepei
+
+随项目提供的 LDraw 模型按各文件声明单独采用 CC BY 2.0 和/或 4.0 许可证，详见[第三方声明](THIRD_PARTY_NOTICES.md)。
