@@ -1,8 +1,8 @@
 import { ThreeEvent } from "@react-three/fiber";
 import { useState } from "react";
-import { Brick, BRICK_HEIGHT, PART_HEIGHTS } from "../types";
+import { Brick } from "../types";
 import { useBuilderStore } from "../store/useBuilderStore";
-import { PartGeometry } from "./PartGeometry";
+import { PartModel } from "./PartModel";
 
 export function BrickMesh({ brick, onPreview }: { brick: Brick; onPreview: (position: Brick["position"]) => void }) {
   const [hovered, setHovered] = useState(false);
@@ -12,7 +12,7 @@ export function BrickMesh({ brick, onPreview }: { brick: Brick; onPreview: (posi
   const click = (event: ThreeEvent<MouseEvent>) => {
     event.stopPropagation();
     if (mode === "select") select(brick.id);
-    if (mode === "place") add([event.point.x, brick.position[1] + BRICK_HEIGHT * PART_HEIGHTS[brick.kind], event.point.z]);
+    if (mode === "place") add([event.point.x, brick.position[1] + brick.part.height, event.point.z]);
   };
 
   return (
@@ -21,12 +21,12 @@ export function BrickMesh({ brick, onPreview }: { brick: Brick; onPreview: (posi
       onClick={click}
       onPointerMove={(event) => {
         event.stopPropagation();
-        if (mode === "place") onPreview([event.point.x, brick.position[1] + BRICK_HEIGHT * PART_HEIGHTS[brick.kind], event.point.z]);
+        if (mode === "place") onPreview([event.point.x, brick.position[1] + brick.part.height, event.point.z]);
       }}
       onPointerOver={(event) => { event.stopPropagation(); setHovered(true); document.body.style.cursor = "pointer"; }}
       onPointerOut={() => { setHovered(false); document.body.style.cursor = "default"; }}
     >
-      <PartGeometry brick={brick} selected={selected} hovered={hovered} />
+      <PartModel brick={brick} selected={selected} hovered={hovered} />
     </group>
   );
 }

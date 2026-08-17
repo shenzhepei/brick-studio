@@ -24,9 +24,9 @@ A focused browser-based brick builder with grid-snapped placement, stacking, col
 
 ## Features
 
-- Eighteen genuine LDraw parts across Basic, Building, and Racing libraries, including windows, doors, tires, steering wheels, chassis, and seats
-- Locally bundled, curated LDraw geometry with real part numbers and brick-accurate proportions
-- Expanded 22 × 22 build surface with eight color choices
+- Searchable 2026-07 official LDraw catalog with 24,587 parts across basic, building, vehicle, Technic, minifigure, decorated, and general categories
+- Version-pinned LDraw geometry loaded on demand from jsDelivr, with a compact local catalog and generated collision dimensions
+- Expanded 28 × 28-stud build surface with eight color choices
 - Grid-snapped placement and click-to-stack workflow
 - Shape-accurate translucent placement preview with a visible Cancel action and Escape shortcut
 - Stud-grid occupancy and support checks that reject overlap and unsupported floating placement while allowing connected overhangs
@@ -58,4 +58,4 @@ pnpm test:coverage
 
 MIT © shenzhepei
 
-The bundled LDraw models are licensed separately under CC BY 2.0 and/or 4.0 as identified per file. See [Third-Party Notices](THIRD_PARTY_NOTICES.md).
+The LDraw catalog and models are licensed separately under CC BY 2.0 and/or 4.0 as identified by the source library. See [Third-Party Notices](THIRD_PARTY_NOTICES.md).

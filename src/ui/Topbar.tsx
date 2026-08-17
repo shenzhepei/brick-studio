@@ -2,9 +2,13 @@ import { Box, BoxSelect, Download, Redo2, Save, Trash2, Undo2, X } from "lucide-
 import { useEffect } from "react";
 import { useBuilderStore } from "../store/useBuilderStore";
 import { IconButton } from "./IconButton";
+import { useTranslation } from "react-i18next";
+import { AppLanguage, changeLanguage } from "../i18n";
 
 export function Topbar() {
+  const { t, i18n } = useTranslation();
   const { mode, setMode, undo, redo, past, future, bricks, selectedId, removeSelected, save, clear } = useBuilderStore();
+  const language: AppLanguage = i18n.resolvedLanguage === "zh-CN" ? "zh-CN" : "en";
 
   useEffect(() => {
     const cancelWithEscape = (event: KeyboardEvent) => {
@@ -20,7 +24,7 @@ export function Topbar() {
     return () => window.removeEventListener("keydown", cancelWithEscape);
   }, [removeSelected, selectedId, setMode]);
   const exportBuild = () => {
-    const blob = new Blob([JSON.stringify({ version: 1, bricks }, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ version: 2, bricks }, null, 2)], { type: "application/json" });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
     link.download = "brick-studio-build.json";
@@ -31,18 +35,21 @@ export function Topbar() {
   return (
     <header className="topbar">
       <div className="brand"><span className="brand-mark"><Box size={20} strokeWidth={2.4} /></span><span>BRICK <b>STUDIO</b></span></div>
-      <div className="segmented" aria-label="编辑模式">
-        <button className={mode === "place" ? "active" : ""} onClick={() => setMode("place")}><Box size={17} /> 放置</button>
-        <button className={mode === "select" ? "active" : ""} onClick={() => setMode("select")}><BoxSelect size={17} /> 选择</button>
-        <button className={mode === "idle" ? "active cancel-mode" : "cancel-mode"} onClick={() => setMode("idle")} title="取消当前操作（Esc）"><X size={17} /> 取消</button>
+      <div className="segmented" aria-label={t("topbar.editMode")}>
+        <button className={mode === "place" ? "active" : ""} onClick={() => setMode("place")}><Box size={17} /> {t("topbar.place")}</button>
+        <button className={mode === "select" ? "active" : ""} onClick={() => setMode("select")}><BoxSelect size={17} /> {t("topbar.select")}</button>
+        <button className={mode === "idle" ? "active cancel-mode" : "cancel-mode"} onClick={() => setMode("idle")} title={t("topbar.cancelTitle")}><X size={17} /> {t("topbar.cancel")}</button>
       </div>
       <div className="top-actions">
-        <IconButton label="撤销" onClick={undo} disabled={!past.length}><Undo2 size={18} /></IconButton>
-        <IconButton label="重做" onClick={redo} disabled={!future.length}><Redo2 size={18} /></IconButton>
+        <div className="language-switch" role="group" aria-label={t("topbar.language")}>
+          {(["en", "zh-CN"] as const).map((item) => <button key={item} className={language === item ? "active" : ""} aria-pressed={language === item} onClick={() => void changeLanguage(item)}>{item === "en" ? "EN" : "中"}</button>)}
+        </div>
+        <IconButton label={t("topbar.undo")} onClick={undo} disabled={!past.length}><Undo2 size={18} /></IconButton>
+        <IconButton label={t("topbar.redo")} onClick={redo} disabled={!future.length}><Redo2 size={18} /></IconButton>
         <span className="divider" />
-        <IconButton label="清空画布" onClick={clear}><Trash2 size={18} /></IconButton>
-        <button className="command secondary" onClick={exportBuild}><Download size={17} />导出</button>
-        <button className="command primary" onClick={save}><Save size={17} />保存</button>
+        <IconButton label={t("topbar.clear")} onClick={clear}><Trash2 size={18} /></IconButton>
+        <button className="command secondary" onClick={exportBuild}><Download size={17} />{t("topbar.export")}</button>
+        <button className="command primary" onClick={save}><Save size={17} />{t("topbar.save")}</button>
       </div>
     </header>
   );

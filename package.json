@@ -5,7 +5,9 @@
   "homepage": "https://shenzhepei.github.io/brick-studio/",
   "type": "module",
   "packageManager": "pnpm@10.33.2",
-  "engines": { "node": "24.x" },
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
@@ -17,9 +19,11 @@
   "dependencies": {
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.17.10",
+    "i18next": "25.5.2",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-i18next": "15.7.3",
     "three": "^0.171.0",
     "zustand": "^5.0.2"
   },

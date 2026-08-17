@@ -1,25 +1,54 @@
 import { create } from "zustand";
-import { Brick, BrickKind, BrickSize, ToolMode } from "../types";
-import { canPlaceBrick, normalizeBrick, settleBricks, snapBrickPosition } from "./brickGrid";
+import { Brick, DEFAULT_PART, FEATURED_PARTS, PartDefinition, ToolMode } from "../types";
+import { canPlaceBrick, settleBricks, snapBrickPosition } from "./brickGrid";
 
+const part = (file: string) => FEATURED_PARTS.find((candidate) => candidate.file === file)!;
 const starterBricks: Brick[] = [
-  { id: "a", size: "2x4", kind: "standard", color: "#e84c3d", position: [-2, 0, -0.4], rotation: 0 },
-  { id: "b", size: "2x3", kind: "standard", color: "#2878c8", position: [1.6, 0, -0.4], rotation: 90 },
-  { id: "c", size: "2x2", kind: "standard", color: "#f4c430", position: [-2, 0.96, -0.4], rotation: 0 },
-  { id: "d", size: "1x4", kind: "standard", color: "#23845b", position: [1.2, 0.96, 0], rotation: 90 },
+  { id: "a", part: part("3001.dat"), color: "#e84c3d", position: [-2.4, 0, -0.8], rotation: 0 },
+  { id: "b", part: part("3002.dat"), color: "#2878c8", position: [1.2, 0, -0.8], rotation: 90 },
+  { id: "c", part: part("3003.dat"), color: "#f4c430", position: [-2.4, 0.96, -0.8], rotation: 0 },
+  { id: "d", part: part("3010.dat"), color: "#23845b", position: [1.6, 0.96, -0.4], rotation: 90 },
 ];
+
+interface LegacyBrick extends Omit<Brick, "part"> {
+  part?: PartDefinition;
+  kind?: string;
+  size?: string;
+}
+
+const legacyFiles: Record<string, string> = {
+  "standard:1x1": "3005.dat", "standard:1x2": "3004.dat", "standard:1x4": "3010.dat",
+  "standard:2x2": "3003.dat", "standard:2x3": "3002.dat", "standard:2x4": "3001.dat",
+  "plate:2x4": "3020.dat", "baseplate:4x6": "3032.dat", "window:1x2": "60592.dat",
+  "door:1x4": "60623.dat", "column:1x1": "14716.dat", "slope:2x2": "3039.dat",
+  "arch:1x3": "4490.dat", "chassis:4x5": "30149.dat", "wheel:1x1": "4624c01.dat",
+  "steering:1x1": "3829c01.dat", "bumper:1x4": "2437.dat", "seat:2x2": "4079.dat",
+};
+
+function normalizeBrick(value: LegacyBrick): Brick | null {
+  const resolvedPart = value.part?.file
+    ? value.part
+    : FEATURED_PARTS.find((candidate) => candidate.file === legacyFiles[`${value.kind}:${value.size}`]);
+  if (!resolvedPart || !Array.isArray(value.position) || value.position.length !== 3) return null;
+  const rotation = value.rotation === 90 ? 90 : 0;
+  return {
+    id: typeof value.id === "string" ? value.id : crypto.randomUUID(),
+    part: resolvedPart,
+    color: typeof value.color === "string" ? value.color : "#e84c3d",
+    position: snapBrickPosition(value.position, resolvedPart, rotation),
+    rotation,
+  };
+}
 
 interface BuilderState {
   bricks: Brick[];
   past: Brick[][];
   future: Brick[][];
   selectedId: string | null;
-  size: BrickSize;
-  kind: BrickKind;
+  part: PartDefinition;
   color: string;
   mode: ToolMode;
-  setSize: (size: BrickSize) => void;
-  setPart: (kind: BrickKind, size: BrickSize) => void;
+  setPart: (part: PartDefinition) => void;
   setColor: (color: string) => void;
   setMode: (mode: ToolMode) => void;
   select: (id: string | null) => void;
@@ -44,12 +73,10 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
   past: [],
   future: [],
   selectedId: null,
-  size: "2x2",
-  kind: "standard",
+  part: DEFAULT_PART,
   color: "#e84c3d",
   mode: "place",
-  setSize: (size) => set({ size, kind: "standard", mode: "place", selectedId: null }),
-  setPart: (kind, size) => set({ kind, size, mode: "place", selectedId: null }),
+  setPart: (part) => set({ part, mode: "place", selectedId: null }),
   setColor: (color) => {
     const state = get();
     if (state.selectedId) state.updateSelected({ color });
@@ -59,8 +86,8 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
   select: (selectedId) => set({ selectedId, mode: "select" }),
   add: (position) => set((state) => {
     const brick: Brick = {
-      id: crypto.randomUUID(), size: state.size, kind: state.kind, color: state.color,
-      position: snapBrickPosition(position, state.size, 0), rotation: 0,
+      id: crypto.randomUUID(), part: state.part, color: state.color,
+      position: snapBrickPosition(position, state.part, 0), rotation: 0,
     };
     if (!canPlaceBrick(state.bricks, brick)) return state;
     return { ...commit(state, [...state.bricks, brick]), selectedId: null };
@@ -89,7 +116,8 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
     const value = localStorage.getItem("brick-studio-build");
     if (!value) return;
     try {
-      const bricks = (JSON.parse(value) as Brick[]).map(normalizeBrick);
+      const decoded = JSON.parse(value) as LegacyBrick[];
+      const bricks = decoded.map(normalizeBrick).filter((brick): brick is Brick => brick !== null);
       set((state) => ({ ...commit(state, bricks), selectedId: null }));
     } catch { /* Ignore malformed local data. */ }
   },

@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Box3, Color, Group, LineSegments, Material, Mesh, Vector3 } from "three";
 import { LDrawLoader } from "three/examples/jsm/loaders/LDrawLoader.js";
 import { LDrawConditionalLineMaterial } from "three/examples/jsm/materials/LDrawConditionalLineMaterial.js";
-import { Brick, getPartDefinition, LDRAW_SCALE } from "../types";
+import { Brick, LDRAW_SCALE } from "../types";
 
 interface Props {
   brick: Brick;
@@ -23,20 +23,11 @@ type TintableMaterial = Material & { color?: Color; emissive?: Color; emissiveIn
 type LoaderWithLibraryPath = LDrawLoader & { setPartsLibraryPath: (path: string) => LDrawLoader };
 type ParseLDraw = (source: string, onLoad: (group: Group) => void, onError: (error: unknown) => void) => void;
 
-const assetBase = `${import.meta.env.BASE_URL}ldraw/`;
-let runtimeFileMap: Record<string, string> = {};
+const assetBase = "https://cdn.jsdelivr.net/gh/mrkrstphr/ldraw-parts@9e536e5adc8f395a667f07d2b5bd839830badc36/";
 const loader = new LDrawLoader() as LoaderWithLibraryPath;
 loader.setPartsLibraryPath(assetBase);
 loader.setConditionalLineMaterial(LDrawConditionalLineMaterial);
-const loaderReady = Promise.all([
-  loader.preloadMaterials(`${assetBase}LDConfig.ldr`),
-  fetch(`${assetBase}file-map.json`).then(async (response) => {
-    if (!response.ok) throw new Error(`Unable to load LDraw file map: ${response.status}`);
-    const sourceMap = await response.json() as Record<string, string>;
-    runtimeFileMap = Object.fromEntries(Object.keys(sourceMap).map((reference) => [reference, reference]));
-    loader.setFileMap(runtimeFileMap);
-  }),
-]);
+const loaderReady = loader.preloadMaterials(`${assetBase}LDConfig.ldr`);
 const modelCache = new Map<string, ModelRecord>();
 
 async function loadModel(file: string) {
@@ -79,8 +70,7 @@ function cloneMaterial(source: Material, color: string, translucent: boolean, op
 }
 
 export function PartGeometry({ brick, selected, hovered, ghost = false, invalid = false }: Props) {
-  const part = getPartDefinition(brick);
-  const source = readModel(part.ldrawFile);
+  const source = readModel(brick.part.file);
   const object = useMemo(() => {
     const clone = source.clone(true);
     const translucent = selected || ghost;
@@ -98,13 +88,13 @@ export function PartGeometry({ brick, selected, hovered, ghost = false, invalid 
 
     clone.scale.setScalar(LDRAW_SCALE);
     clone.rotation.x = Math.PI;
-    if (brick.kind === "wheel") clone.rotation.z = Math.PI / 2;
+    if (brick.part.file === "4624c01.dat") clone.rotation.z = Math.PI / 2;
     clone.updateMatrixWorld(true);
     const bounds = new Box3().setFromObject(clone);
     const center = bounds.getCenter(new Vector3());
     clone.position.set(-center.x, -bounds.min.y, -center.z);
     return clone;
-  }, [brick.color, brick.kind, ghost, hovered, invalid, selected, source]);
+  }, [brick.color, brick.part.file, ghost, hovered, invalid, selected, source]);
 
   return <group rotation={[0, brick.rotation === 90 ? Math.PI / 2 : 0, 0]}><primitive object={object} /></group>;
 }

@@ -1,13 +1,14 @@
 import { beforeEach, describe, expect, it } from "vitest";
+import { DEFAULT_PART } from "../types";
 import { useBuilderStore } from "./useBuilderStore";
 
 describe("builder store", () => {
-  beforeEach(() => useBuilderStore.setState({ bricks: [], past: [], future: [], selectedId: null, size: "2x2", kind: "standard", color: "#e84c3d", mode: "place" }));
+  beforeEach(() => useBuilderStore.setState({ bricks: [], past: [], future: [], selectedId: null, part: DEFAULT_PART, color: "#e84c3d", mode: "place" }));
 
   it("adds and undoes a brick", () => {
     useBuilderStore.getState().add([0, 0, 0]);
     expect(useBuilderStore.getState().bricks).toHaveLength(1);
-    expect(useBuilderStore.getState().bricks[0].position).toEqual([0.4, 0, 0.4]);
+    expect(useBuilderStore.getState().bricks[0].position).toEqual([0, 0, 0]);
     useBuilderStore.getState().undo();
     expect(useBuilderStore.getState().bricks).toHaveLength(0);
     useBuilderStore.getState().redo();
@@ -28,8 +29,8 @@ describe("builder store", () => {
     useBuilderStore.getState().add([0, 0, 0]);
     const id = useBuilderStore.getState().bricks[0].id;
     useBuilderStore.getState().select(id);
-    useBuilderStore.getState().updateSelected({ position: [0.4, 0.96, 0.4] });
-    expect(useBuilderStore.getState().bricks[0].position).toEqual([0.4, 0, 0.4]);
+    useBuilderStore.getState().updateSelected({ position: [0, 0.96, 0] });
+    expect(useBuilderStore.getState().bricks[0].position).toEqual([0, 0, 0]);
   });
 
   it("updates and removes the selected brick", () => {
@@ -49,6 +50,6 @@ describe("builder store", () => {
     useBuilderStore.getState().select(baseId);
     useBuilderStore.getState().removeSelected();
     expect(useBuilderStore.getState().bricks).toHaveLength(1);
-    expect(useBuilderStore.getState().bricks[0].position).toEqual([0.4, 0, 0.4]);
+    expect(useBuilderStore.getState().bricks[0].position).toEqual([0, 0, 0]);
   });
 });
