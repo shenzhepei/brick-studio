@@ -5,9 +5,9 @@ import { canPlaceBrick, settleBricks, snapBrickPosition } from "./brickGrid";
 const part = (file: string) => FEATURED_PARTS.find((candidate) => candidate.file === file)!;
 const starterBricks: Brick[] = [
   { id: "a", part: part("3001.dat"), color: "#e84c3d", position: [-2.4, 0, -0.8], rotation: 0 },
-  { id: "b", part: part("3002.dat"), color: "#2878c8", position: [1.2, 0, -0.8], rotation: 90 },
+  { id: "b", part: part("3001.dat"), color: "#2878c8", position: [1.6, 0, -0.8], rotation: 90 },
   { id: "c", part: part("3003.dat"), color: "#f4c430", position: [-2.4, 0.96, -0.8], rotation: 0 },
-  { id: "d", part: part("3010.dat"), color: "#23845b", position: [1.6, 0.96, -0.4], rotation: 90 },
+  { id: "d", part: part("3001.dat"), color: "#23845b", position: [1.6, 0.96, -0.8], rotation: 90 },
 ];
 
 interface LegacyBrick extends Omit<Brick, "part"> {

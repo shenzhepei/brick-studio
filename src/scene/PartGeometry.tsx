@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Box3, Color, Group, LineSegments, Material, Mesh, Vector3 } from "three";
+import { Box3, Color, Group, LineSegments, Material, Mesh } from "three";
 import { LDrawLoader } from "three/examples/jsm/loaders/LDrawLoader.js";
 import { LDrawConditionalLineMaterial } from "three/examples/jsm/materials/LDrawConditionalLineMaterial.js";
 import { Brick, LDRAW_SCALE } from "../types";
@@ -91,8 +91,9 @@ export function PartGeometry({ brick, selected, hovered, ghost = false, invalid 
     if (brick.part.file === "4624c01.dat") clone.rotation.z = Math.PI / 2;
     clone.updateMatrixWorld(true);
     const bounds = new Box3().setFromObject(clone);
-    const center = bounds.getCenter(new Vector3());
-    clone.position.set(-center.x, -bounds.min.y, -center.z);
+    // LDraw's X/Z origin is the part's connection anchor. Re-centering from
+    // visual bounds shifts studs on asymmetric parts away from the stud grid.
+    clone.position.set(0, -bounds.min.y, 0);
     return clone;
   }, [brick.color, brick.part.file, ghost, hovered, invalid, selected, source]);
 
