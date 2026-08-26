@@ -5,15 +5,16 @@ English | [简体中文](README-zh-CN.md)
 <!-- repo-languages:end -->
 
 <!-- repo-badges:start -->
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
-[![Three.js](https://img.shields.io/badge/Three.js-0.171-black?style=flat-square&logo=threedotjs)](https://threejs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
-[![Node](https://img.shields.io/badge/Node.js-24-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![pnpm](https://img.shields.io/badge/pnpm-10.33.2-F69220?style=flat-square&logo=pnpm&logoColor=white)](https://pnpm.io/)
-[![Codecov](https://img.shields.io/codecov/c/github/shenzhepei/brick-studio?style=flat-square)](https://codecov.io/gh/shenzhepei/brick-studio)
-[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
-[![Sponsor](https://img.shields.io/badge/Sponsor-shenzhepei-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/shenzhepei)
+[![Node.js 24](https://img.shields.io/badge/Node.js-24-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![pnpm 10.33.2](https://img.shields.io/badge/pnpm-10.33.2-F69220?style=flat-square&logo=pnpm&logoColor=white)](https://pnpm.io)
+[![React 18.3.1](https://img.shields.io/badge/React-18.3.1-61DAFB?style=flat-square&logo=react&logoColor=white)](https://react.dev)
+[![Three.js 0.171.0](https://img.shields.io/badge/Three.js-0.171.0-000000?style=flat-square&logo=threedotjs&logoColor=white)](https://threejs.org)
+[![Vite 6.0.5](https://img.shields.io/badge/Vite-6.0.5-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev)
+[![TypeScript 5.7.2](https://img.shields.io/badge/TypeScript-5.7.2-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Sass 1.83.0](https://img.shields.io/badge/Sass-1.83.0-CC6699?style=flat-square&logo=sass&logoColor=white)](https://sass-lang.com)
+[![Test Coverage](https://img.shields.io/codecov/c/github/shenzhepei/brick-studio?style=flat-square&logo=codecov)](https://codecov.io/gh/shenzhepei/brick-studio)
+[![License](https://img.shields.io/github/license/shenzhepei/brick-studio?style=flat-square)](https://github.com/shenzhepei/brick-studio/blob/HEAD/LICENSE)
+[![Sponsor](https://img.shields.io/github/sponsors/shenzhepei?style=flat-square&logo=githubsponsors&label=Sponsor)](https://github.com/sponsors/shenzhepei)
 <!-- repo-badges:end -->
 
 A focused browser-based brick builder with grid-snapped placement, stacking, color editing, rotation, undo/redo, local saves, and JSON export. The editor uses React Three Fiber and Three.js and remains fully usable on desktop and mobile.
